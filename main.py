@@ -2,14 +2,14 @@ from game import TicTacToeGame
 from player import Player , AIRandomPlayer, PeekAheadAIPlayer
 
 def main():
-  game = TicTacToeGame
+  game = TicTacToeGame()
   players = [
-     Player("X"),
-     PeekAheadAIPlayer("O")
+    Player("X"),
+    PeekAheadAIPlayer("O")
   ]
 
-  print("TIC-TAC-TOE!")
-  game.reset_board
+  print(game.welcome)
+  game.reset_board()
   game.print_board()
   while True:
     for player in players:
@@ -19,6 +19,11 @@ def main():
         game.print_board()
         if game.check_win(player.mark):
             print(f"Player {player.mark} Wins")
+            print("Lets Play Again!")
+            game.reset_board()
+            break
+        if game.check_tie():
+            print("Cats Game! You both lost.")
             print("Lets Play Again!")
             game.reset_board()
             break
