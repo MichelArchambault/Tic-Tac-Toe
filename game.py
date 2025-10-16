@@ -5,7 +5,7 @@ class TicTacToeGame:
            ['_','_','_'],
            ['_','_','_']
         ]
-
+        self.num_of_marks = 0
         self.welcome = """       _          _           _           _            _                    _             _               _           _       
       /\ \       /\ \       /\ \         /\ \         / /\                /\ \           / /\            /\ \        /\ \     
       \_\ \      \ \ \     /  \ \        \_\ \       / /  \              /  \ \         / /  \          /  \ \      /  \ \    
@@ -31,6 +31,7 @@ class TicTacToeGame:
 
     def mark_board(self, mark, row, col):
         self.board[row][col] = mark
+        self.num_of_marks += 1
 
 
     def reset_board(self):
@@ -84,3 +85,9 @@ class TicTacToeGame:
             if test_marks.count(mark) == 3:
                 return True
         return False
+    
+    def check_tie(self):
+        if self.num_of_marks == 9:
+            return True
+        else:
+            return False

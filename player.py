@@ -57,14 +57,14 @@ class PeekAheadAIPlayer(Player):
             if future_game.check_win(opposite_mark):
                 return (row, col)
 
-        corners = [(0,0), (2,0), (2,2), (0,2)]
+        # corners = [(0,0), (2,0), (2,2), (0,2)]
 
-        for corner in corners:
-            if game.board[corner[0]][corner[1]] == opposite_mark and (1,1) in available_spaces:
-                return (1,1)
+        # for corner in corners:
+        #     if game.board[corner[0]][corner[1]] == opposite_mark and (1,1) in available_spaces:
+        #         return (1,1)
 
-                
-        return random.choice(available_spaces)
+        row, col = random.choice(available_spaces)
+        return (row, col)
             
         # copy game board
         # each available spot: put mark on board, test if it wins, retrun spot we should go
